@@ -1,0 +1,11 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{col}/{id} {
+      allow read: if col in ['site','notices','photos'];
+      allow write: if col in ['site','notices','photos']
+        && request.auth != null
+        && request.auth.uid == 'XDh57AuI5MY7TBqkDWRwAHvK61E3';
+    }
+  }
+}
